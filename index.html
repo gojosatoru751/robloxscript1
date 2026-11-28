@@ -72,30 +72,23 @@
 </div>
 
 <script>
-    // 1. DÁN LINK RÚT GỌN CỦA BẠN VÀO ĐÂY (Xem Phần 2 để biết cách lấy link này)
-    const LINK_RUT_GON = "https://yeumoney.com/link-cua-ban"; 
+    const LINK_RUT_GON = "https://ontops.link/qfX6Q8a"; 
 
-    // 2. CÔNG THỨC TẠO KEY THEO NGÀY (Phải khớp với Script Roblox)
     function taoKeyHomNay() {
         const d = new Date();
-        // Lấy ngày, tháng, năm theo giờ quốc tế (UTC) để đồng bộ với server Roblox
         const ngay = d.getUTCDate();
         const thang = d.getUTCMonth() + 1;
         const nam = d.getUTCFullYear();
         
-        // Công thức bí mật (Bạn có thể đổi số 999 thành số khác tùy ý)
         const maSo = (ngay * 123) + (thang * 456) + nam + 999;
         return "KEY-" + maSo + "-VIP";
     }
 
-    // Kiểm tra khi trang web tải xong
     window.onload = function() {
         const urlParams = new URLSearchParams(window.location.search);
         
-        // Nếu người dùng vừa vượt link xong và quay lại (?done=1)
         if (urlParams.get('done') === '1' && localStorage.getItem('dang_vuot_link') === 'yes') {
             localStorage.removeItem('dang_vuot_link');
-            // Xóa ?done=1 trên thanh URL để tránh người dùng copy link gửi cho người khác
             window.history.replaceState({}, document.title, window.location.pathname);
             hienThiKey();
         }
